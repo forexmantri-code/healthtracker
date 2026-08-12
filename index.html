@@ -1,4 +1,4 @@
-<title>Email confirmed — BP Tracker</title>
+<title>BP Tracker</title>
 <style>
   :root {
     --ground: #F6F9F7;
@@ -33,13 +33,19 @@
 
   body {
     min-height: 100dvh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     background: var(--ground);
     color: var(--ink);
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     padding: 24px;
+  }
+
+  /* ---- Confirmation card (shown only when Supabase attaches auth params) ---- */
+  [hidden] { display: none !important; }
+  #confirm {
+    min-height: calc(100dvh - 48px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .card {
@@ -72,7 +78,7 @@
     .ring-progress { animation: none; stroke-dashoffset: 0; }
   }
 
-  h1 {
+  .card h1 {
     font-size: 21px;
     font-weight: 700;
     letter-spacing: -0.01em;
@@ -80,7 +86,7 @@
     text-wrap: balance;
   }
 
-  p {
+  .card p {
     font-size: 15px;
     line-height: 1.55;
     color: var(--muted);
@@ -104,26 +110,119 @@
     letter-spacing: 0.01em;
   }
   .brand svg { width: 14px; height: 14px; }
+
+  /* ---- Privacy policy (shown on a plain visit, e.g. from Play Store) ---- */
+  #privacy {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 32px 4px 64px;
+  }
+  #privacy .brand { margin-bottom: 28px; }
+  #privacy h1 {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 6px;
+  }
+  #privacy .updated {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 32px;
+  }
+  #privacy h2 {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 32px 0 10px;
+  }
+  #privacy p, #privacy li {
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+  #privacy p { margin: 0 0 14px; }
+  #privacy ul { margin: 0 0 14px; padding-left: 20px; }
+  #privacy li { margin-bottom: 6px; }
+  #privacy a { color: var(--brand-deep); }
+  #privacy strong { color: var(--ink); }
 </style>
 
-<div class="card">
-  <div class="mark">
-    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-      <circle class="ring-track" cx="50" cy="50" r="36" fill="none" stroke-width="7"/>
-      <circle class="ring-progress" cx="50" cy="50" r="36" fill="none" stroke-width="7"
-        transform="rotate(-90 50 50)"/>
-      <path class="heart" d="M50,66 C35,55 29,48 29,41 C29,34 34,29 40,29 C44,29 47,32 50,35 C53,32 56,29 60,29 C66,29 71,34 71,41 C71,48 65,55 50,66 Z"/>
-    </svg>
+<div id="confirm" hidden>
+  <div class="card">
+    <div class="mark">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <circle class="ring-track" cx="50" cy="50" r="36" fill="none" stroke-width="7"/>
+        <circle class="ring-progress" cx="50" cy="50" r="36" fill="none" stroke-width="7"
+          transform="rotate(-90 50 50)"/>
+        <path class="heart" d="M50,66 C35,55 29,48 29,41 C29,34 34,29 40,29 C44,29 47,32 50,35 C53,32 56,29 60,29 C66,29 71,34 71,41 C71,48 65,55 50,66 Z"/>
+      </svg>
+    </div>
+
+    <h1>Your email is confirmed</h1>
+    <p>Open BP Tracker again — you'll be signed in automatically. This tab can be closed.</p>
+
+    <div class="divider"></div>
+    <span class="brand">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <path fill="currentColor" d="M50,84 C18,62 9,48 9,35 C9,20 21,11 32,11 C41,11 47,17 50,23 C53,17 59,11 68,11 C79,11 91,20 91,35 C91,48 82,62 50,84 Z"/>
+      </svg>
+      BP Tracker
+    </span>
   </div>
+</div>
 
-  <h1>Your email is confirmed</h1>
-  <p>Open BP Tracker again — you'll be signed in automatically. This tab can be closed.</p>
-
-  <div class="divider"></div>
+<div id="privacy" hidden>
   <span class="brand">
     <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
       <path fill="currentColor" d="M50,84 C18,62 9,48 9,35 C9,20 21,11 32,11 C41,11 47,17 50,23 C53,17 59,11 68,11 C79,11 91,20 91,35 C91,48 82,62 50,84 Z"/>
     </svg>
     BP Tracker
   </span>
+
+  <h1>Privacy Policy</h1>
+  <div class="updated">Last updated: 13 August 2026</div>
+
+  <p>BP Tracker ("the app") is a personal health diary for blood pressure, heart rate, weight/BMI, and water intake. This page explains what data the app collects, how it is used, and the choices you have.</p>
+
+  <h2>Information we collect</h2>
+  <ul>
+    <li><strong>Account information:</strong> the email address you sign up with, used solely to authenticate you via Supabase.</li>
+    <li><strong>Health readings you enter:</strong> blood pressure, heart rate, weight, and water intake entries, each with a timestamp and optional note.</li>
+    <li><strong>Profile details:</strong> biological sex, date of birth, height, and daily water goal, used only to calculate figures such as BMI and estimated maximum heart rate within the app.</li>
+  </ul>
+
+  <h2>Camera use</h2>
+  <p>The optional camera heart-rate feature analyses the live preview from your rear camera on-device to estimate pulse from colour changes in your fingertip. <strong>No photo, video, or camera frame is ever saved or transmitted.</strong> Only the resulting numeric reading is stored, exactly as if you had entered it manually.</p>
+
+  <h2>How your data is stored</h2>
+  <p>Readings are stored locally on your device and securely synced to your private account on Supabase (our backend provider) so your history is available if you reinstall the app or switch devices. Access to your data is restricted to your account alone.</p>
+
+  <h2>What we don't do</h2>
+  <ul>
+    <li>We do not sell your data.</li>
+    <li>We do not share your health data with third parties for advertising or marketing.</li>
+    <li>We do not use your health data to serve ads.</li>
+  </ul>
+
+  <h2>Your choices</h2>
+  <p>You can edit or delete any individual reading at any time from within the app. To request deletion of your account and all associated data, email us at the address below and we will action it promptly.</p>
+
+  <h2>Children's privacy</h2>
+  <p>The app is not directed at children under 13, and we do not knowingly collect data from them.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>If this policy changes, the "Last updated" date above will change accordingly. Continued use of the app after an update constitutes acceptance of the revised policy.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about this policy or your data can be sent to <a href="mailto:forexmantri@gmail.com">forexmantri@gmail.com</a>.</p>
 </div>
+
+<script>
+  // Supabase appends auth tokens as a URL hash fragment when it redirects
+  // here after email confirmation (e.g. #access_token=...&type=signup).
+  // Only that case shows the confirmation card; a plain visit (Play Store,
+  // browser bookmark, etc.) shows the privacy policy instead.
+  var isAuthRedirect = /access_token|refresh_token|type=(signup|recovery|magiclink)/.test(
+    location.hash + location.search
+  );
+  document.getElementById(isAuthRedirect ? 'confirm' : 'privacy').hidden = false;
+</script>
