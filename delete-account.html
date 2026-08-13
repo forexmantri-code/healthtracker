@@ -1,0 +1,174 @@
+<title>Delete Your Account — BP Tracker</title>
+<style>
+  :root {
+    --ground: #F6F9F7;
+    --card: #FFFFFF;
+    --ink: #151929;
+    --muted: #5E6B65;
+    --brand: #428E77;
+    --brand-deep: #2E6B58;
+    --brand-soft: #E4EFEA;
+    --ring-track: #D3E7E1;
+    --warn: #B5541F;
+    --warn-soft: #FBEEE4;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #0F1613;
+      --card: #172019;
+      --ink: #E9EFEB;
+      --muted: #98A69E;
+      --brand: #63B394;
+      --brand-deep: #8FCFB2;
+      --brand-soft: #1B2B24;
+      --ring-track: #26332C;
+      --warn: #E0955F;
+      --warn-soft: #2B2118;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground: #0F1613; --card: #172019; --ink: #E9EFEB; --muted: #98A69E;
+    --brand: #63B394; --brand-deep: #8FCFB2; --brand-soft: #1B2B24; --ring-track: #26332C;
+    --warn: #E0955F; --warn-soft: #2B2118;
+  }
+  :root[data-theme="light"] {
+    --ground: #F6F9F7; --card: #FFFFFF; --ink: #151929; --muted: #5E6B65;
+    --brand: #428E77; --brand-deep: #2E6B58; --brand-soft: #E4EFEA; --ring-track: #D3E7E1;
+    --warn: #B5541F; --warn-soft: #FBEEE4;
+  }
+
+  body {
+    min-height: 100dvh;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    padding: 24px;
+  }
+
+  main {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 32px 4px 64px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--brand-deep);
+    letter-spacing: 0.01em;
+    margin-bottom: 28px;
+  }
+  .brand svg { width: 14px; height: 14px; }
+
+  h1 {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 6px;
+  }
+  .updated {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 32px;
+  }
+  h2 {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 32px 0 10px;
+  }
+  p, li { font-size: 15px; line-height: 1.65; color: var(--muted); }
+  p { margin: 0 0 14px; }
+  ul { margin: 0 0 14px; padding-left: 20px; }
+  li { margin-bottom: 6px; }
+  strong { color: var(--ink); }
+
+  .box {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 24px;
+    margin: 24px 0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 12px 32px -12px rgba(21,25,41,0.12);
+  }
+  .box h2 { margin-top: 0; }
+
+  .kept-box {
+    background: var(--warn-soft);
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin: 20px 0;
+  }
+  .kept-box h2 { margin-top: 0; color: var(--warn); }
+  .kept-box p, .kept-box li { color: var(--ink); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--brand);
+    color: #fff;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    padding: 13px 22px;
+    border-radius: 12px;
+    margin-top: 6px;
+  }
+  .btn:hover { background: var(--brand-deep); }
+
+  .field-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    margin: 18px 0 4px;
+  }
+  code {
+    background: var(--brand-soft);
+    color: var(--brand-deep);
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-size: 14px;
+  }
+</style>
+
+<main>
+  <span class="brand">
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <path fill="currentColor" d="M50,84 C18,62 9,48 9,35 C9,20 21,11 32,11 C41,11 47,17 50,23 C53,17 59,11 68,11 C79,11 91,20 91,35 C91,48 82,62 50,84 Z"/>
+    </svg>
+    BP Tracker
+  </span>
+
+  <h1>Delete Your Account</h1>
+  <div class="updated">Last updated: 13 August 2026</div>
+
+  <p>You can request deletion of your BP Tracker account at any time, without needing to open the app. This page explains exactly what is removed, what is kept, and how to make the request.</p>
+
+  <div class="box">
+    <h2>How to request deletion</h2>
+    <p>Send an email from the address registered to your account. We'll verify it's you and process the request — normally within a few days, and no later than 30 days.</p>
+    <div class="field-label">To</div>
+    <p style="margin-bottom:16px"><code>forexmantri@gmail.com</code></p>
+    <a class="btn" href="mailto:forexmantri@gmail.com?subject=Delete%20my%20BP%20Tracker%20account&body=Please%20delete%20my%20BP%20Tracker%20account.%0D%0A%0D%0AAccount%20email%3A%20%5Byour%20registered%20email%5D">
+      Request account deletion
+    </a>
+  </div>
+
+  <h2>What gets deleted</h2>
+  <ul>
+    <li>Your <strong>account and sign-in details</strong> — email address and authentication record.</li>
+    <li>Your <strong>profile information</strong> — biological sex, date of birth, height, and water goal.</li>
+  </ul>
+  <p>Once deleted, you will no longer be able to sign in to this account, and it cannot be recovered.</p>
+
+  <div class="kept-box">
+    <h2>What is kept</h2>
+    <p>Your <strong>health readings</strong> — blood pressure, heart rate, weight, and water intake entries — are <strong>not deleted</strong> by an account-deletion request. They are kept as an anonymised historical record, no longer linked to your email or any identifying information.</p>
+    <p>If you would like these readings erased as well, say so explicitly in your deletion request email and we will remove them too.</p>
+  </div>
+
+  <h2>Questions</h2>
+  <p>For anything else about your data, see our <a href="index.html">Privacy Policy</a>, or write to <a href="mailto:forexmantri@gmail.com">forexmantri@gmail.com</a>.</p>
+</main>
